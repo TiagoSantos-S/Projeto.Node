@@ -1,0 +1,74 @@
+<main>
+  <h1>📚 Cadastro de Livros</h1>
+
+  @if (mensagem()) {
+    <p class="aviso sucesso">{{ mensagem() }}</p>
+  }
+  @if (erro()) {
+    <p class="aviso erro">{{ erro() }}</p>
+  }
+
+  <section class="card">
+    <h2>{{ editandoId() === null ? 'Novo livro' : 'Editando livro #' + editandoId() }}</h2>
+
+    <form (ngSubmit)="salvar()">
+      <label>
+        Título
+        <input name="titulo" [(ngModel)]="form.titulo" />
+      </label>
+
+      <label>
+        Autor
+        <input name="autor" [(ngModel)]="form.autor" />
+      </label>
+
+      <label>
+        Ano
+        <input name="ano" type="number" [(ngModel)]="form.ano" />
+      </label>
+
+      <div class="botoes">
+        <button type="submit" class="principal">
+          {{ editandoId() === null ? 'Cadastrar' : 'Salvar alterações' }}
+        </button>
+        @if (editandoId() !== null) {
+          <button type="button" (click)="cancelar()">Cancelar</button>
+        }
+      </div>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Livros cadastrados ({{ livros().length }})</h2>
+
+    @if (livros().length === 0) {
+      <p>Nenhum livro cadastrado ainda.</p>
+    } @else {
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Título</th>
+            <th>Autor</th>
+            <th>Ano</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (livro of livros(); track livro.id) {
+            <tr>
+              <td>{{ livro.id }}</td>
+              <td>{{ livro.titulo }}</td>
+              <td>{{ livro.autor }}</td>
+              <td>{{ livro.ano }}</td>
+              <td class="acoes">
+                <button type="button" (click)="editar(livro)">Editar</button>
+                <button type="button" class="perigo" (click)="excluir(livro)">Excluir</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </section>
+</main>
